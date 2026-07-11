@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trinka AI Copilot — Senior PM Assignment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --ink-2: #3d3d3a;
+  --ink-3: #6b6b65;
+  --ink-4: #9b9b94;
+  --bg: #fafaf8;
+  --bg-2: #f3f2ee;
+  --bg-3: #eae9e3;
+  --accent: #3b4fd8;
+  --accent-light: #eef0fd;
+  --accent-mid: #c5caef;
+  --teal: #0f6e56;
+  --teal-light: #e1f5ee;
+  --amber: #854f0b;
+  --amber-light: #faeeda;
+  --coral: #993c1d;
+  --coral-light: #faece7;
+  --purple: #534ab7;
+  --purple-light: #eeedfe;
+  --border: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.14);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250,250,248,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 52px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-logo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  margin-right: 1.5rem;
+  flex-shrink: 0;
+}
+.nav-inner a {
+  font-size: 12px;
+  color: var(--ink-3);
+  text-decoration: none;
+  padding: 0 10px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+  flex-shrink: 0;
+}
+.nav-inner a:hover { color: var(--ink); border-color: var(--border-strong); }
+.nav-inner a.active { color: var(--accent); border-color: var(--accent); }
+
+/* ─── LAYOUT ─── */
+.page { max-width: 1100px; margin: 0 auto; padding: 0 2rem 6rem; }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 5rem 0 4rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4rem;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  max-width: 760px;
+}
+.hero-sub {
+  font-size: 17px;
+  color: var(--ink-3);
+  max-width: 600px;
+  margin-bottom: 2rem;
+  line-height: 1.65;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.meta-chip {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  border: 1px solid var(--border);
+}
+.meta-chip.accent { background: var(--accent-light); color: var(--accent); border-color: var(--accent-mid); }
+
+/* ─── SECTIONS ─── */
+.section {
+  margin-bottom: 5rem;
+  scroll-margin-top: 70px;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-mid);
+  padding: 3px 9px;
+  border-radius: 100px;
+  flex-shrink: 0;
+}
+.section h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ─── CARDS ─── */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.card h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: .5rem;
+}
+.card p, .card li {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.65;
+}
+.card ul { padding-left: 1.1rem; }
+.card ul li { margin-bottom: .25rem; }
+
+/* ─── ACCENT CARDS ─── */
+.card.teal { border-color: #9FE1CB; background: var(--teal-light); }
+.card.teal h3 { color: var(--teal); }
+.card.amber { border-color: #FAC775; background: var(--amber-light); }
+.card.amber h3 { color: var(--amber); }
+.card.coral { border-color: #F5C4B3; background: var(--coral-light); }
+.card.coral h3 { color: var(--coral); }
+.card.purple { border-color: #CECBF6; background: var(--purple-light); }
+.card.purple h3 { color: var(--purple); }
+.card.accent { border-color: var(--accent-mid); background: var(--accent-light); }
+.card.accent h3 { color: var(--accent); }
+
+/* ─── INSIGHT BOXES ─── */
+.insight {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.insight strong { color: var(--accent); }
+
+/* ─── TIMELINE / ROADMAP ─── */
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 700px) { .roadmap { grid-template-columns: 1fr; } }
+.phase-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.phase-header {
+  padding: 1rem 1.25rem;
+  font-size: 13px;
+  font-weight: 600;
+}
+.phase-header.p1 { background: var(--accent-light); color: var(--accent); }
+.phase-header.p2 { background: var(--teal-light); color: var(--teal); }
+.phase-header.p3 { background: var(--purple-light); color: var(--purple); }
+.phase-body { padding: 1.25rem; }
+.phase-body h4 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: .75rem; }
+.phase-body ul { padding-left: 1rem; }
+.phase-body ul li { font-size: 13px; color: var(--ink-2); margin-bottom: .35rem; line-height: 1.55; }
+.metric-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 100px;
+  margin: 3px 2px;
+  border: 1px solid transparent;
+}
+.metric-tag.input { background: var(--teal-light); color: var(--teal); border-color: #9FE1CB; }
+.metric-tag.output { background: var(--accent-light); color: var(--accent); border-color: var(--accent-mid); }
+.metric-tag.outcome { background: var(--amber-light); color: var(--amber); border-color: #FAC775; }
+
+/* ─── PERSONA CARDS ─── */
+.persona-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.persona-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.persona-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: .75rem;
+}
+.persona-card h3 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: .25rem; }
+.persona-card .role { font-size: 12px; color: var(--ink-3); margin-bottom: .75rem; }
+.jtbd-row { margin-bottom: .5rem; }
+.jtbd-label { font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 2px; }
+.jtbd-val { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+
+/* ─── ARCHITECTURE ─── */
+.arch-layer {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: .5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+}
+.arch-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.arch-title { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: .25rem; }
+.arch-desc { font-size: 12.5px; color: var(--ink-3); line-height: 1.55; }
+
+/* ─── RISK TABLE ─── */
+.risk-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 13px; }
+.risk-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: .6rem .8rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+.risk-table td { padding: .7rem .8rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+.risk-table tr:last-child td { border-bottom: none; }
+.risk-table tr:hover td { background: var(--bg-2); }
+.sev {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.sev.high { background: #FCEBEB; color: #A32D2D; border: 1px solid #F7C1C1; }
+.sev.med { background: var(--amber-light); color: var(--amber); border: 1px solid #FAC775; }
+.sev.low { background: var(--teal-light); color: var(--teal); border: 1px solid #9FE1CB; }
+
+/* ─── PRD TABLE ─── */
+.prd-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 13px; }
+.prd-table th {
+  background: var(--bg-2);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: .7rem .9rem;
+}
+.prd-table td { padding: .75rem .9rem; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+.prd-table tr:last-child td { border-bottom: none; }
+.prd-table code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11.5px;
+  background: var(--bg-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+/* ─── PROTOTYPE ─── */
+.prototype-frame {
+  background: #1e1e2e;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin: 1.5rem 0;
+}
+.proto-topbar {
+  background: #2a2a3e;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.proto-dot { width: 10px; height: 10px; border-radius: 50%; }
+.proto-dot.r { background: #ff5f57; }
+.proto-dot.y { background: #febc2e; }
+.proto-dot.g { background: #28c840; }
+.proto-title { font-size: 12px; color: #888; margin-left: auto; }
+
+.proto-body {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  height: 560px;
+}
+@media (max-width: 780px) {
+  .proto-body { grid-template-columns: 1fr; height: auto; }
+}
+
+.proto-editor {
+  padding: 1.5rem;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.proto-editor-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 1rem;
+}
+.text-block {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #ccc;
+  font-family: Georgia, serif;
+}
+.text-block .selected {
+  background: rgba(59,79,216,0.22);
+  border-bottom: 2px solid #3b4fd8;
+  padding: 1px 0;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background .15s;
+}
+.text-block .selected:hover { background: rgba(59,79,216,0.32); }
+
+.proto-copilot {
+  display: flex;
+  flex-direction: column;
+  background: #16161f;
+}
+
+.copilot-header {
+  padding: .9rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.copilot-dot { width: 6px; height: 6px; border-radius: 50%; background: #3b4fd8; }
+.copilot-dot.pulse { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+.copilot-name { font-size: 12px; font-weight: 600; color: #aaa; }
+.copilot-status { font-size: 11px; color: #555; margin-left: auto; }
+
+.copilot-msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: .75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.msg {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: .6rem .85rem;
+  border-radius: 10px;
+  max-width: 94%;
+}
+.msg.system { background: rgba(59,79,216,0.15); color: #9ba3e8; border: 1px solid rgba(59,79,216,0.2); }
+.msg.user { background: rgba(255,255,255,0.07); color: #bbb; margin-left: auto; border: 1px solid rgba(255,255,255,0.08); }
+.msg.ai { background: rgba(15,110,86,0.15); color: #7dd3ae; border: 1px solid rgba(15,110,86,0.2); }
+.msg.ai .diff-old { color: #e87c7c; text-decoration: line-through; font-size: 12px; }
+.msg.ai .diff-new { color: #7dd3ae; font-size: 12px; }
+
+.quick-cmds {
+  padding: .75rem 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.quick-label { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #555; margin-bottom: .5rem; }
+.cmd-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.cmd-pill {
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #999;
+  cursor: pointer;
+  transition: all .15s;
+  background: rgba(255,255,255,0.04);
+}
+.cmd-pill:hover { background: rgba(59,79,216,0.18); border-color: rgba(59,79,216,0.4); color: #9ba3e8; }
+.cmd-pill.active { background: rgba(59,79,216,0.25); border-color: rgba(59,79,216,0.5); color: #9ba3e8; }
+
+.copilot-input-row {
+  padding: .75rem 1rem;
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+.copilot-input {
+  flex: 1;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: .5rem .75rem;
+  font-size: 13px;
+  color: #ccc;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color .15s;
+}
+.copilot-input:focus { border-color: rgba(59,79,216,0.5); }
+.copilot-input::placeholder { color: #555; }
+.send-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #3b4fd8;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .15s;
+}
+.send-btn:hover { background: #2d3fb8; }
+.send-btn svg { width: 14px; height: 14px; fill: white; }
+
+.trust-bar {
+  padding: .5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.trust-label { font-size: 10px; color: #555; }
+.trust-score {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7dd3ae;
+  background: rgba(15,110,86,0.15);
+  padding: 2px 7px;
+  border-radius: 100px;
+}
+.trust-actions { display: flex; gap: 6px; margin-left: auto; }
+.ta-btn {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  color: #777;
+  cursor: pointer;
+  transition: all .15s;
+}
+.ta-btn:hover { border-color: rgba(15,110,86,0.5); color: #7dd3ae; }
+.ta-btn.accept { border-color: rgba(15,110,86,0.4); color: #7dd3ae; }
+.ta-btn.reject { border-color: rgba(232,92,60,0.3); color: #e87c7c; }
+
+/* ─── DIVIDER ─── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+/* ─── PROSE ─── */
+.prose h3 { font-size: 1.05rem; font-weight: 600; color: var(--ink); margin: 1.5rem 0 .5rem; }
+.prose p { font-size: 14.5px; color: var(--ink-2); line-height: 1.72; margin-bottom: .85rem; }
+.prose ul { padding-left: 1.25rem; margin-bottom: 1rem; }
+.prose ul li { font-size: 14px; color: var(--ink-2); line-height: 1.65; margin-bottom: .35rem; }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+/* ─── NS METRIC ─── */
+.ns-box {
+  background: linear-gradient(135deg, var(--accent-light), #fff);
+  border: 2px solid var(--accent-mid);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+.ns-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+.ns-metric { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--ink); margin-bottom: .5rem; }
+.ns-sub { font-size: 13px; color: var(--ink-3); }
+
+/* ─── COMPARISON TABLE ─── */
+.comp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 1rem 0; }
+.comp-table th {
+  background: var(--bg-2);
+  padding: .65rem .85rem;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.comp-table td { padding: .65rem .85rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-win { color: var(--teal); font-weight: 600; }
+.comp-loss { color: var(--ink-4); }
+.comp-mid { color: var(--amber); }
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 100px;
+}
+.badge.win { background: var(--teal-light); color: var(--teal); }
+.badge.partial { background: var(--amber-light); color: var(--amber); }
+.badge.loss { background: var(--bg-3); color: var(--ink-3); }
+
+/* ─── GTM TIERS ─── */
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 640px) { .tier-grid { grid-template-columns: 1fr; } }
+.tier-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.tier-head {
+  padding: .85rem 1rem;
+  font-size: 13px;
+  font-weight: 700;
+}
+.tier-head.free { background: var(--bg-2); color: var(--ink-2); }
+.tier-head.pro { background: var(--accent-light); color: var(--accent); }
+.tier-head.inst { background: var(--purple-light); color: var(--purple); }
+.tier-price { font-size: 22px; font-weight: 700; margin: .75rem 1rem .25rem; }
+.tier-cadence { font-size: 11px; color: var(--ink-3); margin: 0 1rem .75rem; }
+.tier-features { padding: 0 1rem 1rem; }
+.tier-feat { font-size: 12.5px; color: var(--ink-2); padding: .3rem 0; border-bottom: 1px solid var(--border); display: flex; gap: .5rem; align-items: flex-start; }
+.tier-feat:last-child { border-bottom: none; }
+.feat-check { color: var(--teal); font-weight: 700; flex-shrink: 0; }
+.feat-cross { color: var(--ink-4); flex-shrink: 0; }
+
+/* ─── FLOW STEPS ─── */
+.flow-steps { display: flex; flex-direction: column; gap: .5rem; margin: 1rem 0; }
+.flow-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: .85rem 1.1rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.flow-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.flow-content h4 { font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: .15rem; }
+.flow-content p { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+
+/* ─── INTERACTIVE PROTOTYPE CONTROLS ─── */
+.proto-scenario-tabs {
+  display: flex;
+  gap: 6px;
+  padding: .6rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  overflow-x: auto;
+}
+.scenario-tab {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #666;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s;
+  background: transparent;
+}
+.scenario-tab:hover { color: #999; border-color: rgba(255,255,255,0.15); }
+.scenario-tab.active { background: rgba(59,79,216,0.2); border-color: rgba(59,79,216,0.4); color: #9ba3e8; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">Trinka Copilot</span>
+    <a href="#strategy">Strategy</a>
+    <a href="#vision">Vision</a>
+    <a href="#users">Users</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#prd">PRD</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#metrics">Metrics</a>
+    <a href="#gtm">GTM</a>
+    <a href="#risks">Risks</a>
+    <a href="#prototype">Prototype</a>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Senior PM Assignment · Trinka AI</div>
+  <h1>From Feature to Platform: The Trinka AI Copilot</h1>
+  <p class="hero-sub">A strategic product proposal to evolve Trinka from a grammar tool into the defining AI-first writing environment for academic researchers worldwide.</p>
+  <div class="hero-meta">
+    <span class="meta-chip accent">Product Strategy</span>
+    <span class="meta-chip">PRD · Phase 1</span>
+    <span class="meta-chip">Platform Architecture</span>
+    <span class="meta-chip">Go-To-Market</span>
+    <span class="meta-chip">Interactive Prototype</span>
+    <span class="meta-chip">10 Deliverables</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 1: STRATEGY -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="strategy">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Product Strategy & Business Case</h2>
+  </div>
+
+  <div class="prose">
+    <h3>The core problem: Trinka taxes the researcher, not just the writing</h3>
+    <p>Academic writers don't struggle because their ideas are bad. They struggle because the <strong>cognitive overhead of writing mechanics displaces thinking time</strong>. Every click to "Check Grammar," every context-switch to the paraphrase panel, every manual acceptance of a suggestion is a micro-interruption that fragments flow. Trinka's current multi-panel UI — however powerful — is designed around the tool's capabilities, not the researcher's workflow.</p>
+    <p>The result: researchers complete tasks in Trinka but don't feel productive in it. The product has a retention problem disguised as a feature-completeness problem.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card coral">
+      <h3>Problem 1: Fragmented workflow</h3>
+      <ul>
+        <li>Grammar, paraphrase, and style checks live in isolated panels</li>
+        <li>Users must mode-switch between writing and editing</li>
+        <li>No continuity between actions — each is a standalone operation</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>Problem 2: High cognitive load</h3>
+      <ul>
+        <li>Multi-step UI requires learning which button does what</li>
+        <li>Suggestion lists pull attention from the document</li>
+        <li>No natural language interface means translating intent into menu actions</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h3>Problem 3: Misaligned value delivery</h3>
+      <ul>
+        <li>Trinka improves sentences, not research quality</li>
+        <li>No awareness of journal targets, submission readiness, or field conventions</li>
+        <li>Institutional buyers can't demonstrate ROI beyond grammar correction</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Market sizing: four segments with distinct willingness to pay</h3>
+  </div>
+
+  <div class="card-grid">
+    <div class="card accent">
+      <h3>PhD Candidates</h3>
+      <p><strong>~2.5M globally</strong> (active doctoral students). High anxiety, long writing cycles, time-sensitive (dissertations, conference papers). Moderate WTP (~$15–25/mo). High virality — they become future professors and editors. <strong>Primary adoption segment.</strong></p>
+    </div>
+    <div class="card teal">
+      <h3>Researchers & Professors</h3>
+      <p><strong>~8M globally</strong> (publishing academics). Publish regularly, high quality bar, journal-specific requirements. Higher WTP ($30–60/mo) but harder to acquire. Big influence on institutional buying decisions. <strong>Expansion segment.</strong></p>
+    </div>
+    <div class="card amber">
+      <h3>Undergraduates</h3>
+      <p><strong>~220M globally</strong>. High volume, low WTP. Gateway segment — not the primary revenue driver, but feeds the pipeline. <strong>Top-of-funnel, free tier.</strong></p>
+    </div>
+    <div class="card purple">
+      <h3>Institutions & Editors</h3>
+      <p><strong>~25,000 universities & journals globally</strong>. Seat-based or institutional licensing. ACV of $10K–200K. This is the highest-value segment. <strong>Primary revenue driver at scale.</strong></p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Why Copilot? Why now? Why Trinka?</h3>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>Why Copilot?</h3>
+      <p>Natural language is the most natural interface for writers. Researchers already know how to describe what they want ("make this more concise," "is this journal-ready?"). Copilot removes the translation layer between intent and action. It's not a feature upgrade — it's a paradigm shift that makes every existing Trinka capability more accessible.</p>
+    </div>
+    <div class="card">
+      <h3>Why now?</h3>
+      <ul>
+        <li>LLM capability has reached the threshold where academic-specific instruction-following is reliable</li>
+        <li>Grammarly & Word Copilot are racing toward general writing — <strong>the academic niche is open</strong></li>
+        <li>Post-pandemic digital research workflows are now standard — researchers expect AI-native tools</li>
+        <li>Journal publishers are mandating AI disclosure — tools with guardrails become preferred</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why Trinka wins?</h3>
+      <ul>
+        <li><strong>Domain corpus:</strong> Trinka is trained on academic text — general writing AIs hallucinate field-specific conventions</li>
+        <li><strong>Journal rule library:</strong> No competitor has parameterized journal-specific style enforcement</li>
+        <li><strong>Trust brand:</strong> Trinka is already trusted in STEM/academic circles — a new entrant can't buy that</li>
+        <li><strong>No ethical baggage:</strong> Unlike general AI tools, Trinka has built-in academic integrity design</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Strategic differentiation:</strong> Grammarly optimizes for clarity and correctness in general prose. Word Copilot optimizes for productivity in enterprise documents. Paperpal is closest — but lacks the depth of Trinka's academic model. Trinka's unique position is the intersection of <strong>domain expertise × academic integrity × submission workflow awareness</strong>. Copilot is the interface that makes this positioning legible to users.
+  </div>
+
+  <div class="prose">
+    <h3>Competitive landscape</h3>
+  </div>
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Capability</th>
+        <th>Trinka + Copilot</th>
+        <th>Grammarly</th>
+        <th>Word Copilot</th>
+        <th>Paperpal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Academic grammar rules</td>
+        <td class="comp-win">✦ Deep (field-aware)</td>
+        <td class="comp-mid">Partial</td>
+        <td class="comp-loss">Minimal</td>
+        <td class="comp-mid">Moderate</td>
+      </tr>
+      <tr>
+        <td>Journal-specific formatting</td>
+        <td class="comp-win">✦ Native (APA, ACS, etc.)</td>
+        <td class="comp-loss">None</td>
+        <td class="comp-loss">Template-only</td>
+        <td class="comp-mid">Growing</td>
+      </tr>
+      <tr>
+        <td>Natural language interface</td>
+        <td class="comp-win">✦ Proposed Copilot</td>
+        <td class="comp-win">Yes (general)</td>
+        <td class="comp-win">Yes (MS Office)</td>
+        <td class="comp-mid">Partial</td>
+      </tr>
+      <tr>
+        <td>Academic integrity guardrails</td>
+        <td class="comp-win">✦ Built-in</td>
+        <td class="comp-loss">None</td>
+        <td class="comp-loss">None</td>
+        <td class="comp-mid">Basic</td>
+      </tr>
+      <tr>
+        <td>Institutional licensing</td>
+        <td class="comp-win">✦ Strong</td>
+        <td class="comp-mid">Moderate</td>
+        <td class="comp-win">Strong (MS)</td>
+        <td class="comp-loss">Early stage</td>
+      </tr>
+      <tr>
+        <td>Offline / privacy mode</td>
+        <td class="comp-mid"><span class="badge partial">Planned</span></td>
+        <td class="comp-loss">No</td>
+        <td class="comp-loss">No</td>
+        <td class="comp-loss">No</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 2: VISION -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="vision">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Product Vision & North Star</h2>
+  </div>
+
+  <div class="ns-box">
+    <div class="ns-label">12–24 Month Vision</div>
+    <div class="ns-metric">"Trinka as the AI-first academic writing environment"</div>
+    <div class="ns-sub">The place where ideas become publications — not the tool you use to polish them afterward.</div>
+  </div>
+
+  <div class="prose">
+    <p>Today, researchers write in Word or Google Docs and export to Trinka for cleanup. The 24-month vision inverts this: <strong>Trinka becomes the primary writing environment</strong> where AI assistance is ambient, not interrupted, and where the gap between first draft and submission-ready manuscript collapses from weeks to days.</p>
+    <h3>How Copilot evolves across three phases</h3>
+  </div>
+
+  <div class="roadmap">
+    <div class="phase-card">
+      <div class="phase-header p1">Phase 1 · Months 0–3</div>
+      <div class="phase-body">
+        <h4>Command Executor</h4>
+        <p style="font-size:13px;color:var(--ink-3);margin-bottom:.75rem;">Copilot as a fast, reliable interface to Trinka's existing capabilities.</p>
+        <ul>
+          <li>Natural language commands map to Trinka actions</li>
+          <li>Selected-text context awareness</li>
+          <li>Accept/reject with diff view</li>
+          <li>Trust & confidence indicators</li>
+        </ul>
+        <p style="font-size:12px;color:var(--accent);margin-top:.75rem;font-weight:600;">Copilot feels like a keyboard shortcut to everything Trinka already does.</p>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-header p2">Phase 2 · Months 3–6</div>
+      <div class="phase-body">
+        <h4>Multi-step Reasoning Assistant</h4>
+        <p style="font-size:13px;color:var(--ink-3);margin-bottom:.75rem;">Copilot chains actions, asks clarifying questions, and maintains session context.</p>
+        <ul>
+          <li>Multi-turn Copilot conversations</li>
+          <li>Document-level awareness (not just selected text)</li>
+          <li>Journal target mode ("write for Nature Climate Change")</li>
+          <li>Cross-paragraph consistency checks</li>
+        </ul>
+        <p style="font-size:12px;color:var(--teal);margin-top:.75rem;font-weight:600;">Copilot reasons about the whole document, not just the highlighted paragraph.</p>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-header p3">Phase 3 · Months 6–12</div>
+      <div class="phase-body">
+        <h4>Reviewer & Submission-Readiness Assistant</h4>
+        <p style="font-size:13px;color:var(--ink-3);margin-bottom:.75rem;">Copilot simulates peer review and orchestrates the full submission workflow.</p>
+        <ul>
+          <li>AI peer review simulation</li>
+          <li>Submission checklist by journal</li>
+          <li>Citation gap detection</li>
+          <li>Co-author collaboration layer</li>
+          <li>Third-party plugin ecosystem (Zotero, Mendeley, Overleaf)</li>
+        </ul>
+        <p style="font-size:12px;color:var(--purple);margin-top:.75rem;font-weight:600;">Copilot helps you get published, not just polished.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="ns-box">
+    <div class="ns-label">North Star Metric</div>
+    <div class="ns-metric">Weekly Active Writing Sessions per Activated User</div>
+    <div class="ns-sub">An "activated user" has completed ≥1 Copilot action. This measures habitual use — not just sign-up or casual visits.</div>
+  </div>
+
+  <div class="card-grid-3">
+    <div class="card teal">
+      <h3>Leading indicators</h3>
+      <ul>
+        <li>Copilot command rate (commands/session)</li>
+        <li>Time-to-first-Copilot-action</li>
+        <li>Command success rate (accepted vs. rejected)</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>Product health</h3>
+      <ul>
+        <li>D7/D30 retention of Copilot users vs. non-Copilot</li>
+        <li>Feature expansion rate (Phase 1 → Phase 2 commands)</li>
+        <li>NPS delta: Copilot users vs. baseline</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h3>Business impact</h3>
+      <ul>
+        <li>Free-to-paid conversion rate</li>
+        <li>Institutional seat expansion rate</li>
+        <li>Revenue per activated user</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 3: USERS -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="users">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>User Segmentation & Jobs-To-Be-Done</h2>
+  </div>
+
+  <div class="persona-grid">
+    <div class="persona-card">
+      <div class="persona-avatar" style="background:#eef0fd;">🎓</div>
+      <h3>Priya</h3>
+      <div class="role">3rd-year PhD student, Biochemistry</div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Job to be done</div>
+        <div class="jtbd-val">Submit a journal paper that doesn't embarrass her advisor before her conference deadline.</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Anxiety</div>
+        <div class="jtbd-val">"Is my writing good enough for Nature Methods? Am I sounding like a non-native speaker?"</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Quality bar</div>
+        <div class="jtbd-val">Peer-review ready. Field-appropriate vocabulary. Zero embarrassing grammar errors.</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Copilot benefit</div>
+        <div class="jtbd-val">"Make this paragraph sound more confident" + journal-specific mode.</div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-avatar" style="background:#e1f5ee;">👩‍🏫</div>
+      <h3>Prof. Kwame</h3>
+      <div class="role">Associate Professor, Computer Science</div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Job to be done</div>
+        <div class="jtbd-val">Publish 4+ papers/year while teaching and supervising students. Writing time is scarce.</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Anxiety</div>
+        <div class="jtbd-val">"I shouldn't be spending 3 hours polishing language on a paper I wrote in 2 hours."</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Quality bar</div>
+        <div class="jtbd-val">IEEE/ACM style adherence, precise technical language, no overclaiming.</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Copilot benefit</div>
+        <div class="jtbd-val">"Make this section ready for IEEE Transactions" in one command.</div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-avatar" style="background:#faeeda;">✏️</div>
+      <h3>Mei</h3>
+      <div class="role">Academic journal editor, Life Sciences</div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Job to be done</div>
+        <div class="jtbd-val">Screen 150+ submissions/month for language quality. Reject fewer good papers for language alone.</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Anxiety</div>
+        <div class="jtbd-val">"Non-native English authors submit good science in unacceptable English. It costs everyone time."</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Quality bar</div>
+        <div class="jtbd-val">Journal-specific style guide compliance, objective scoring, traceable changes.</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Copilot benefit</div>
+        <div class="jtbd-val">Institutional mode: "Check this manuscript against our journal style guide."</div>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-avatar" style="background:#eeedfe;">🌍</div>
+      <h3>Arjun</h3>
+      <div class="role">MSc student, non-native English speaker</div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Job to be done</div>
+        <div class="jtbd-val">Write a thesis that reads like it was written by a native English speaker in his field.</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Anxiety</div>
+        <div class="jtbd-val">"My ideas are good. My language isn't. I don't want my degree to suffer because of it."</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Quality bar</div>
+        <div class="jtbd-val">Fluency, academic register, correct tense usage in methods/results sections.</div>
+      </div>
+      <div class="jtbd-row">
+        <div class="jtbd-label">Copilot benefit</div>
+        <div class="jtbd-val">"Improve fluency" + "Explain what you changed and why" for learning.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Which workflows benefit most from Copilot first:</strong> (1) Fluency improvement on selected paragraphs — highest frequency, highest perceived value. (2) Grammar check on active paragraph — replaces the most-clicked current action. (3) "Make this [journal]-ready" — unique to Trinka, unlocks institutional value immediately.
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 4: ROADMAP -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="roadmap">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Outcome-Driven Roadmap</h2>
+  </div>
+
+  <div class="prose">
+    <p>Each phase is designed around a <strong>user outcome</strong>, not a feature list. The outcome dictates the capabilities needed, not the other way around.</p>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table class="prd-table">
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Timeline</th>
+          <th>Goal (outcome)</th>
+          <th>Key capabilities</th>
+          <th>Success metrics</th>
+          <th>Why it exists</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--accent)">Phase 1</strong></td>
+          <td>0–3 mo</td>
+          <td>Users complete core Trinka tasks through Copilot without touching existing panels</td>
+          <td>Intent detection · Command-to-action mapping · Accept/reject · Confidence score · Guardrails</td>
+          <td>40% of active users use Copilot weekly · Command acceptance rate &gt;65% · NPS +12</td>
+          <td>Establish habit and trust. Prove that Copilot improves task completion speed vs. panel UI.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--teal)">Phase 2</strong></td>
+          <td>3–6 mo</td>
+          <td>Users can describe complex writing goals and have Copilot reason multi-step to achieve them</td>
+          <td>Multi-turn context · Document-level scope · Journal mode · Explanation layer · Command history</td>
+          <td>Session length +25% · 20% of sessions include 3+ chained commands · Free→paid conversion +15%</td>
+          <td>Expand from utility to assistant. The product becomes something users plan their work around.</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--purple)">Phase 3</strong></td>
+          <td>6–12 mo</td>
+          <td>Researchers can take a paper from draft to submission-ready inside Trinka without leaving</td>
+          <td>AI peer review · Submission checklist · Citation gap · Co-author collab · Plugin ecosystem</td>
+          <td>Institutional seats +35% · 10% of users submit via Trinka workflow · $2M+ ARR from institutional</td>
+          <td>Lock in platform position. Switching cost becomes insurmountable; Trinka is the workflow.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 5: PRD -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="prd">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Detailed PRD — Phase 1 (Copilot MVP)</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h3>Problem statement</h3>
+      <p>Researchers using Trinka must navigate a multi-panel UI to access grammar, paraphrase, and consistency features — causing context switching, cognitive load, and workflow interruption. High-intent users churn not because Trinka lacks capability, but because the effort of accessing it exceeds their patience. Copilot makes every existing Trinka capability available through natural language, eliminating the UI tax.</p>
+    </div>
+    <div class="card">
+      <h3>In scope — Phase 1</h3>
+      <ul>
+        <li>Natural language command input panel</li>
+        <li>Intent classification for 12 core command types</li>
+        <li>Action execution on selected text</li>
+        <li>Diff view (before/after) with accept/reject</li>
+        <li>Confidence score display</li>
+        <li>Academic integrity guardrails</li>
+        <li>Hallucination detection (fact-claim filter)</li>
+        <li>Command history (session-level)</li>
+        <li>Keyboard shortcut to open Copilot</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Out of scope — Phase 1</h3>
+      <ul>
+        <li>Multi-turn / conversational context (Phase 2)</li>
+        <li>Document-level commands (Phase 2)</li>
+        <li>Journal mode (Phase 2)</li>
+        <li>AI peer review (Phase 3)</li>
+        <li>Third-party integrations (Phase 3)</li>
+        <li>Voice input</li>
+        <li>Co-author collaboration</li>
+        <li>Plagiarism detection via Copilot</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Functional requirements</h3>
+  </div>
+
+  <table class="prd-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Requirement</th>
+        <th>Priority</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>CP-01</code></td>
+        <td>User can open Copilot panel via keyboard shortcut (<code>Cmd/Ctrl + Shift + K</code>) or toolbar icon</td>
+        <td><span class="sev high">P0</span></td>
+        <td>Panel overlays the right panel; does not resize the editor</td>
+      </tr>
+      <tr>
+        <td><code>CP-02</code></td>
+        <td>Copilot accepts freeform text input (min 2 chars, max 500 chars)</td>
+        <td><span class="sev high">P0</span></td>
+        <td>No structured commands required — natural language only</td>
+      </tr>
+      <tr>
+        <td><code>CP-03</code></td>
+        <td>System classifies intent into one of 12 action types with ≥85% accuracy in user testing</td>
+        <td><span class="sev high">P0</span></td>
+        <td>See intent taxonomy below</td>
+      </tr>
+      <tr>
+        <td><code>CP-04</code></td>
+        <td>When text is selected, Copilot defaults to operating on selected text; otherwise operates on current paragraph</td>
+        <td><span class="sev high">P0</span></td>
+        <td>Scope indicator shown in Copilot header</td>
+      </tr>
+      <tr>
+        <td><code>CP-05</code></td>
+        <td>Results shown as diff view (strikethrough original, green addition) before applying</td>
+        <td><span class="sev high">P0</span></td>
+        <td>User must explicitly accept; never auto-apply</td>
+      </tr>
+      <tr>
+        <td><code>CP-06</code></td>
+        <td>Confidence score displayed (High / Medium / Low) with tooltip explaining basis</td>
+        <td><span class="sev high">P0</span></td>
+        <td>Low confidence triggers additional user confirmation step</td>
+      </tr>
+      <tr>
+        <td><code>CP-07</code></td>
+        <td>Quick command pills shown when Copilot is open with no active input (8 most common)</td>
+        <td><span class="sev med">P1</span></td>
+        <td>Adapts over time based on user's most-used commands</td>
+      </tr>
+      <tr>
+        <td><code>CP-08</code></td>
+        <td>Copilot explains what it changed and why, in plain language, alongside the diff</td>
+        <td><span class="sev med">P1</span></td>
+        <td>Critical for non-native speakers and for academic trust</td>
+      </tr>
+      <tr>
+        <td><code>CP-09</code></td>
+        <td>System refuses to rewrite beyond a configurable threshold (default: max 40% of original words changed)</td>
+        <td><span class="sev high">P0</span></td>
+        <td>Academic integrity guardrail; user-adjustable with explicit confirmation</td>
+      </tr>
+      <tr>
+        <td><code>CP-10</code></td>
+        <td>Copilot detects and flags fact-like claims in its own output (e.g. statistics, dates, citations)</td>
+        <td><span class="sev high">P0</span></td>
+        <td>Shows "unverified claim" badge; never adds facts Trinka didn't extract from the user's text</td>
+      </tr>
+      <tr>
+        <td><code>CP-11</code></td>
+        <td>Undo support: accepting a Copilot result is reversible via Cmd+Z</td>
+        <td><span class="sev high">P0</span></td>
+        <td>Integrates with editor's undo history</td>
+      </tr>
+      <tr>
+        <td><code>CP-12</code></td>
+        <td>Command history shows last 20 commands in session with ability to re-run or undo</td>
+        <td><span class="sev med">P1</span></td>
+        <td>Persists within session; clears on logout</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Intent taxonomy — 12 core command types (Phase 1)</h3>
+  </div>
+  <div class="card-grid-3">
+    <div class="card"><h3>Grammar check</h3><p>"Fix the grammar in this paragraph"</p></div>
+    <div class="card"><h3>Fluency improve</h3><p>"Make this read more naturally"</p></div>
+    <div class="card"><h3>Paraphrase</h3><p>"Rewrite this differently"</p></div>
+    <div class="card"><h3>Concise</h3><p>"Make this shorter / more concise"</p></div>
+    <div class="card"><h3>Academic tone</h3><p>"Make this more formal / academic"</p></div>
+    <div class="card"><h3>Passive→Active</h3><p>"Convert to active voice"</p></div>
+    <div class="card"><h3>Clarity check</h3><p>"Is this sentence clear?"</p></div>
+    <div class="card"><h3>Vocabulary</h3><p>"Suggest better words for X"</p></div>
+    <div class="card"><h3>Consistency</h3><p>"Check spelling/terminology consistency"</p></div>
+    <div class="card"><h3>Explain changes</h3><p>"What did you change and why?"</p></div>
+    <div class="card"><h3>Reject & retry</h3><p>"Try again, but simpler"</p></div>
+    <div class="card"><h3>Scope change</h3><p>"Now do this for the whole methods section"</p></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Non-functional requirements</h3>
+  </div>
+  <div class="card-grid">
+    <div class="card teal">
+      <h3>Latency</h3>
+      <ul>
+        <li>P50 response time ≤ 2.5s for paragraph-level operations</li>
+        <li>P95 ≤ 5s</li>
+        <li>Streaming output for responses &gt;30 words (first token ≤800ms)</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>Reliability</h3>
+      <ul>
+        <li>99.5% uptime SLA</li>
+        <li>Graceful degradation to panel UI if Copilot unavailable</li>
+        <li>No data loss on Copilot errors — original text always preserved</li>
+      </ul>
+    </div>
+    <div class="card coral">
+      <h3>Privacy & Security</h3>
+      <ul>
+        <li>User text never used for model training without explicit opt-in</li>
+        <li>Institutional data routed to dedicated inference endpoints</li>
+        <li>SOC 2 Type II compliance required before institutional rollout</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>Accessibility</h3>
+      <ul>
+        <li>WCAG 2.1 AA compliance</li>
+        <li>Full keyboard navigation in Copilot panel</li>
+        <li>Screen reader announcements on result generation</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>UX principles</h3>
+  </div>
+  <div class="card-grid">
+    <div class="card"><h3>Never auto-apply</h3><p>Every Copilot output requires explicit user acceptance. Trust is built by control, not convenience. The diff view is non-negotiable.</p></div>
+    <div class="card"><h3>Always explain</h3><p>Copilot never just changes text silently. It tells the user what it did and why. This is especially critical for non-native English speakers who need to learn, not just fix.</p></div>
+    <div class="card"><h3>Scope is visible</h3><p>The user always knows whether Copilot is operating on selected text, a paragraph, or a section. Scope ambiguity destroys trust.</p></div>
+    <div class="card"><h3>Graceful failure</h3><p>If Copilot can't understand a command, it asks a clarifying question rather than producing a low-confidence result. "Did you mean: improve fluency or paraphrase?"</p></div>
+    <div class="card"><h3>Non-destructive</h3><p>The original text is always one Undo away. Copilot operates on a copy; the user applies changes. This eliminates anxiety about "what if I don't like it."</p></div>
+    <div class="card"><h3>Progressive disclosure</h3><p>Casual users see 8 quick-command pills. Power users get full command input. Advanced options (rewrite threshold, tone strength) are behind a settings icon.</p></div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Key flows</h3>
+  </div>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <h4>User selects text → opens Copilot</h4>
+        <p>Highlights a paragraph. Presses Cmd+Shift+K. Copilot panel opens, shows selected text scope. Quick-command pills appear.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <h4>User issues command (pill or free text)</h4>
+        <p>Taps "Improve fluency" pill or types "Make this paragraph sound more confident for a Nature submission." System classifies intent + scope.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <h4>Copilot streams result with diff view</h4>
+        <p>Response streams token-by-token. Diff highlights removed text (red strikethrough) and additions (green). Confidence badge shown. Explanation appears below.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <h4>User accepts, rejects, or requests revision</h4>
+        <p>"Accept" applies changes to editor. "Reject" discards. "Try again, but more formal" triggers a refined re-run. All actions logged to command history.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-content">
+        <h4>Post-action: Copilot ready for next command</h4>
+        <p>Panel resets. If the user accepted, the updated text is now in scope for the next command. Chain continues naturally.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Edge cases & guardrails</h3>
+  </div>
+  <div class="card-grid">
+    <div class="card coral">
+      <h3>Academic integrity: over-rewriting</h3>
+      <p>If Copilot's output changes &gt;40% of words from the original, it flags this and requires confirmation before showing the result. Message: "This revision changes a significant portion of your text. This is allowed, but consider whether this is your own work." Adjustable threshold in settings.</p>
+    </div>
+    <div class="card amber">
+      <h3>Hallucination risk: fact claims</h3>
+      <p>Copilot never adds statistics, citations, author names, or dates not present in the original text. Any numeric claim in a Copilot output is flagged with a "⚠ unverified" badge and requires the user to manually verify. System detects pattern: [number] + [unit] + [claim].</p>
+    </div>
+    <div class="card accent">
+      <h3>Ambiguous scope</h3>
+      <p>If no text is selected and the cursor is between paragraphs, Copilot asks: "Which section should I work on? Current paragraph / Previous paragraph / Full document." Never assumes scope.</p>
+    </div>
+    <div class="card teal">
+      <h3>Trust degradation: repeated rejection</h3>
+      <p>If a user rejects 3+ Copilot outputs in a row, the system asks: "Are my suggestions not quite right? Tell me more about what you're looking for." Opens a feedback modal that also routes to the PM team.</p>
+    </div>
+    <div class="card purple">
+      <h3>Low-confidence intent</h3>
+      <p>If intent classification confidence is &lt;70%, Copilot does not execute. Instead: "I'm not sure what you mean. Did you want to: [Option A] or [Option B]?" This prevents misfire on ambiguous commands.</p>
+    </div>
+    <div class="card">
+      <h3>Network failure / timeout</h3>
+      <p>If Copilot request times out after 8s, the panel shows a friendly error with a retry button. Original text is unchanged. If Copilot is completely unavailable, the classic panel UI is shown with a banner explaining Copilot is temporarily offline.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 6: ARCHITECTURE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="architecture">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Platform & System Architecture</h2>
+  </div>
+
+  <div class="insight">
+    <strong>Design principle:</strong> Copilot is not a feature bolted onto Trinka. It is a platform capability — a layer that other Trinka features plug into. This means every future capability (plagiarism detection, citation management, AI peer review) becomes a new "action" in the registry, not a new UI panel.
+  </div>
+
+  <div class="prose">
+    <h3>Five-layer architecture</h3>
+  </div>
+
+  <div class="arch-layer">
+    <div class="arch-dot" style="background:#3b4fd8;"></div>
+    <div>
+      <div class="arch-title">Layer 1: Intent Detection</div>
+      <div class="arch-desc">Receives raw user text + document context (selected text, paragraph, section). Fine-tuned classifier maps to intent type (grammar, fluency, paraphrase, etc.) + scope + confidence score. Returns structured intent object: <code>{action, scope, params, confidence}</code>. Trained on 50K+ academic writing command samples. Fallback to clarification prompt if confidence &lt;70%.</div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:18px;color:var(--ink-4);margin:2px 0 2px 20px;">↓</div>
+  <div class="arch-layer">
+    <div class="arch-dot" style="background:#0f6e56;"></div>
+    <div>
+      <div class="arch-title">Layer 2: Action Registry</div>
+      <div class="arch-desc">A catalog of atomic Trinka capabilities, each registered as an Action with a schema: <code>{name, trigger_intents[], input_schema, output_schema, guardrails[], model_config}</code>. Current actions: GrammarAction, FluencyAction, ParaphraseAction, ConciseAction, AcademicToneAction, VoiceConvertAction, ConsistencyAction. Future actions register here: PlagiarismAction, CitationGapAction, JournalCheckAction. This is the extensibility layer — new capabilities are additions, not rewrites.</div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:18px;color:var(--ink-4);margin:2px 0 2px 20px;">↓</div>
+  <div class="arch-layer">
+    <div class="arch-dot" style="background:#854f0b;"></div>
+    <div>
+      <div class="arch-title">Layer 3: Orchestration</div>
+      <div class="arch-desc">Routes the intent object to the correct Action(s). In Phase 1: single-action dispatch. In Phase 2: multi-step planning (e.g., "Make this journal-ready" orchestrates: GrammarAction → FluencyAction → JournalCheckAction in sequence). Manages token budgets, retries, and action chaining. Also applies pre-execution guardrails (scope validation, rewrite threshold check, fact-claim detection).</div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:18px;color:var(--ink-4);margin:2px 0 2px 20px;">↓</div>
+  <div class="arch-layer">
+    <div class="arch-dot" style="background:#534ab7;"></div>
+    <div>
+      <div class="arch-title">Layer 4: Execution</div>
+      <div class="arch-desc">Calls the underlying model/service for each action. For LLM-based actions: prompt construction with Trinka's academic fine-tuned model + system context (journal target, user preferences, document metadata). For rule-based actions (consistency check): Trinka's existing engine. Streams output back through the orchestrator. Applies post-execution guardrails: hallucination filter, rewrite percentage check.</div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:18px;color:var(--ink-4);margin:2px 0 2px 20px;">↓</div>
+  <div class="arch-layer">
+    <div class="arch-dot" style="background:#993c1d;"></div>
+    <div>
+      <div class="arch-title">Layer 5: Result Application</div>
+      <div class="arch-desc">Formats the output for the Copilot UI: diff computation (Myers diff algorithm on word-level), confidence badge assignment, explanation generation, command history update. When user accepts: applies delta to editor via OT (Operational Transform) for conflict-safe application. All changes logged to audit trail for institutional users (traceable AI assistance). Emits analytics events for PM instrumentation.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Extensibility: how future tools plug in</h3>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Plagiarism detection</h3>
+      <p>Add <code>PlagiarismAction</code> to registry. Copilot command "Check this for plagiarism" triggers PlagiarismAction via existing orchestration. No UI changes needed — same Copilot interface, new action.</p>
+    </div>
+    <div class="card">
+      <h3>Citation gap detection</h3>
+      <p>Add <code>CitationGapAction</code> that reads the paper's bibliography and flags claims without citations. Orchestrator can chain: FluencyAction → CitationGapAction for "submission-ready" workflows.</p>
+    </div>
+    <div class="card">
+      <h3>AI detection resistance</h3>
+      <p>Add <code>HumanizeAction</code> that identifies AI-signature patterns and suggests alternatives. Register under the same intent taxonomy; orchestrator calls it when "make this sound more human" intent is detected.</p>
+    </div>
+    <div class="card">
+      <h3>Journal submission</h3>
+      <p>Add <code>JournalCheckAction</code> with parameterized journal rule sets. Intent detection maps "Is this Nature-ready?" to JournalCheckAction with <code>journal="nature"</code>. Action registry decouples capabilities from UI completely.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 7: METRICS -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="metrics">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>Metrics & Business Impact</h2>
+  </div>
+
+  <div class="card-grid">
+    <div class="card teal">
+      <h3>Adoption <span class="metric-tag input">Input</span></h3>
+      <ul>
+        <li>Copilot panel open rate (% of sessions)</li>
+        <li>Time to first Copilot command (new users)</li>
+        <li>Copilot command attempted / session</li>
+        <li>Feature discovery: % using quick pills vs. free text</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>Engagement <span class="metric-tag input">Input</span></h3>
+      <ul>
+        <li>Commands accepted / rejected / retried ratio</li>
+        <li>Session depth (commands per session)</li>
+        <li>D7 / D30 Copilot user retention</li>
+        <li>Command type distribution (what users actually ask for)</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>Efficiency <span class="metric-tag output">Output</span></h3>
+      <ul>
+        <li>Time-on-task: Copilot vs. panel UI (A/B test)</li>
+        <li>Task completion rate: fluency check, grammar fix</li>
+        <li>Clicks saved per session (proxy for effort reduction)</li>
+        <li>Sessions with zero panel UI touches (fully Copilot-native)</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h3>Quality <span class="metric-tag output">Output</span></h3>
+      <ul>
+        <li>Acceptance rate by command type (signal of output quality)</li>
+        <li>Revision rate (user accepts then re-runs same command)</li>
+        <li>NPS of Copilot users vs. non-Copilot users</li>
+        <li>Support tickets related to Copilot output errors</li>
+      </ul>
+    </div>
+    <div class="card coral">
+      <h3>Revenue impact <span class="metric-tag outcome">Outcome</span></h3>
+      <ul>
+        <li>Free → paid conversion delta (Copilot vs. non)</li>
+        <li>Plan upgrade rate (Standard → Premium for Copilot features)</li>
+        <li>Institutional ACV for Copilot-included contracts</li>
+        <li>Churn rate delta: Copilot users vs. non</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Institutional value <span class="metric-tag outcome">Outcome</span></h3>
+      <ul>
+        <li>Institutional seat expansion rate (after Copilot launch)</li>
+        <li>Admin dashboard usage (compliance / audit trails)</li>
+        <li>Multi-department adoption within existing accounts</li>
+        <li>Renewals citing Copilot as key reason (tracked in CRM)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="insight">
+    <strong>Metric hierarchy:</strong> <span class="metric-tag input">Input metrics</span> (adoption, engagement) are leading indicators we can influence directly. <span class="metric-tag output">Output metrics</span> (efficiency, quality) tell us if the product is working as designed. <span class="metric-tag outcome">Outcome metrics</span> (revenue, institutional) are the lagging business results we ultimately care about. Track all three — but only panic about outcomes.
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 8: GTM -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="gtm">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2>Go-To-Market & Packaging</h2>
+  </div>
+
+  <div class="tier-grid">
+    <div class="tier-card">
+      <div class="tier-head free">Free</div>
+      <div class="tier-price">$0</div>
+      <div class="tier-cadence">forever</div>
+      <div class="tier-features">
+        <div class="tier-feat"><span class="feat-check">✓</span> 10 Copilot commands/month</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> Grammar & fluency commands only</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> Diff view + accept/reject</div>
+        <div class="tier-feat"><span class="feat-cross">–</span> Journal mode</div>
+        <div class="tier-feat"><span class="feat-cross">–</span> Command history</div>
+        <div class="tier-feat"><span class="feat-cross">–</span> Explanation layer</div>
+      </div>
+    </div>
+    <div class="tier-card" style="border-color:var(--accent-mid);border-width:2px;">
+      <div class="tier-head pro">Premium — Most popular</div>
+      <div class="tier-price">$19</div>
+      <div class="tier-cadence">per month / $180 per year</div>
+      <div class="tier-features">
+        <div class="tier-feat"><span class="feat-check">✓</span> Unlimited Copilot commands</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> All 12 Phase 1 command types</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> Command history (90 days)</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> Explanation layer (why it changed)</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> Early access to Phase 2 features</div>
+        <div class="tier-feat"><span class="feat-cross">–</span> Journal mode (Phase 2+)</div>
+      </div>
+    </div>
+    <div class="tier-card">
+      <div class="tier-head inst">Institutional</div>
+      <div class="tier-price">Custom</div>
+      <div class="tier-cadence">seat-based / department / campus</div>
+      <div class="tier-features">
+        <div class="tier-feat"><span class="feat-check">✓</span> Everything in Premium</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> Journal mode (Phase 2)</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> Admin dashboard + audit trail</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> SSO + LMS integration</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> Dedicated support + SLA</div>
+        <div class="tier-feat"><span class="feat-check">✓</span> Privacy mode (no data leaving premises option)</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Positioning vs. competitors</h3>
+    <p><strong>Against Grammarly:</strong> "Grammarly fixes your English. Trinka Copilot understands your research." Lead with academic specificity — Grammarly is a general tool; Trinka is built for the academic world.</p>
+    <p><strong>Against Word Copilot:</strong> "Word Copilot helps you write faster. Trinka Copilot helps you publish." Position around the outcome (publication) not the activity (writing). Word Copilot lives in Office; Trinka is the tool academics actually use for journal prep.</p>
+    <p><strong>Against Paperpal:</strong> "The same academic DNA, with a conversational interface that feels like working with a co-author who understands your field." Lean into trust and depth that Paperpal hasn't yet established.</p>
+
+    <h3>Rollout plan</h3>
+  </div>
+
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="flow-num">W1</div>
+      <div class="flow-content">
+        <h4>Closed beta — 200 power users</h4>
+        <p>Invite list from top-10% engagement cohort (by session frequency). Weekly feedback calls. Focus: intent accuracy, trust, and UI usability. No public announcements.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">W4</div>
+      <div class="flow-content">
+        <h4>Expanded beta — 2,000 Premium users</h4>
+        <p>Opt-in within Premium tier. In-app prompt: "Try the new Copilot — early access for Premium members." Feedback via in-panel rating (thumbs up/down on each result).</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">W8</div>
+      <div class="flow-content">
+        <h4>Institutional pilot — 3 partner universities</h4>
+        <p>Dedicated onboarding, admin training, and success metric tracking. Goal: collect institutional success stories for broader sales motion. Partner with universities where Trinka already has good coverage.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">W12</div>
+      <div class="flow-content">
+        <h4>General availability — all users</h4>
+        <p>10 free commands/month for Free tier. Full access for Premium. Coordinated launch: blog post, Product Hunt, academic Twitter/X community, LinkedIn targeting research/writing communities. PR to academic media (Retraction Watch, Times Higher Ed).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 9: RISKS -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="risks">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2>Risks, Tradeoffs & Pre-Mortem</h2>
+  </div>
+
+  <table class="risk-table">
+    <thead>
+      <tr>
+        <th>Risk</th>
+        <th>Category</th>
+        <th>Severity</th>
+        <th>Mitigation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Over-rewriting:</strong> Copilot produces output so different from user's original that it constitutes ghostwriting rather than assistance</td>
+        <td>Academic ethics</td>
+        <td><span class="sev high">High</span></td>
+        <td>40% rewrite threshold with hard confirmation gate. Explanation layer makes changes transparent. Consider institutional policy mode where threshold is set by the university.</td>
+      </tr>
+      <tr>
+        <td><strong>Hallucination:</strong> Copilot adds incorrect facts, statistics, or citations that the user accepts unknowingly</td>
+        <td>Trust / quality</td>
+        <td><span class="sev high">High</span></td>
+        <td>Strict no-new-fact policy enforced at execution layer. Fact-pattern detection flags any output containing numbers + claims. Never pull from external knowledge for factual content.</td>
+      </tr>
+      <tr>
+        <td><strong>UX rejection:</strong> Users find the Copilot panel disruptive or confusing, especially older academics accustomed to the panel UI</td>
+        <td>UX</td>
+        <td><span class="sev med">Medium</span></td>
+        <td>Classic panel UI remains fully available. Copilot is additive, not replacement. Onboarding flow with 3-minute interactive tutorial. Gradual rollout allows iteration before GA.</td>
+      </tr>
+      <tr>
+        <td><strong>Latency:</strong> LLM inference adds &gt;3s delay, frustrating users mid-writing flow</td>
+        <td>Performance</td>
+        <td><span class="sev med">Medium</span></td>
+        <td>Streaming output for first-token latency &lt;800ms. Paragraph-level operations scoped to minimize context window. Explore fine-tuned smaller model for faster common operations.</td>
+      </tr>
+      <tr>
+        <td><strong>Trust erosion:</strong> Repeated poor-quality Copilot outputs make users lose faith in Trinka's core grammar capabilities</td>
+        <td>Brand / trust</td>
+        <td><span class="sev high">High</span></td>
+        <td>Confidence score prevents showing uncertain results. 3-rejection escalation prompt routes to human feedback. Quality bar: acceptance rate must stay &gt;60% in production or Copilot goes to maintenance mode.</td>
+      </tr>
+      <tr>
+        <td><strong>Academic ethics backlash:</strong> Institutions or journals publicly criticize Trinka for enabling AI-assisted writing</td>
+        <td>Market</td>
+        <td><span class="sev med">Medium</span></td>
+        <td>Proactive academic integrity statement and disclosure templates. Audit trail for institutional users. Position clearly: Copilot assists language, not ideas. Partner with 1-2 publishers to co-develop ethical use guidelines.</td>
+      </tr>
+      <tr>
+        <td><strong>Grammarly/Paperpal response:</strong> Competitors launch similar features within 6 months</td>
+        <td>Competitive</td>
+        <td><span class="sev med">Medium</span></td>
+        <td>Speed to market matters, but differentiation is depth. Copilot's journal-mode and institutional guardrails cannot be replicated in 6 months. Focus on winning institutional contracts while competitors catch up on UI.</td>
+      </tr>
+      <tr>
+        <td><strong>Data privacy:</strong> Institutional users worried about research IP passing through Trinka's servers</td>
+        <td>Legal / trust</td>
+        <td><span class="sev high">High</span></td>
+        <td>SOC 2 Type II before institutional GA. Explicit DPA templates. Explore on-premise/private cloud option for Tier 1 institutional deals. Zero training guarantee without opt-in.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+
+  <div class="prose">
+    <h3>Explicit tradeoffs considered and rejected</h3>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <h3>Rejected: Auto-apply Copilot suggestions</h3>
+      <p>Would feel faster, more "AI-native." Rejected because: academic writing is high-stakes. Auto-applying destroys trust the moment it makes one mistake. The extra click to accept is not friction — it is the product's core safety mechanism.</p>
+    </div>
+    <div class="card">
+      <h3>Rejected: Replace panel UI entirely in Phase 1</h3>
+      <p>Would force faster Copilot adoption and reduce product surface area. Rejected because: a significant share of users are power-users of the panel. Forcing migration before Copilot is proven risks a major churn event. Coexistence is the safer bet.</p>
+    </div>
+    <div class="card">
+      <h3>Rejected: Launch with journal mode in Phase 1</h3>
+      <p>Would differentiate faster vs. competitors. Rejected because: journal mode requires building and validating a large rule corpus. Rushing it risks errors that damage trust with exactly the high-value institutional users we're targeting.</p>
+    </div>
+    <div class="card">
+      <h3>Rejected: Open GPT-4/Gemini instead of fine-tuned model</h3>
+      <p>Cheaper and faster to ship. Rejected because: general models don't follow academic conventions reliably, don't understand field-specific terminology, and would undermine Trinka's core differentiator. The fine-tuned model is the moat.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 10: PROTOTYPE -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="section" id="prototype">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2>Interactive Prototype & Demo</h2>
+  </div>
+
+  <div class="prose">
+    <p>The prototype below demonstrates the core Copilot interaction model for Phase 1. Click on the <span style="background:rgba(59,79,216,0.15);color:#3b4fd8;padding:1px 6px;border-radius:3px;font-size:13px;">highlighted paragraph</span> in the editor to select it, then use the quick commands or type your own. Try different scenarios using the tabs.</p>
+  </div>
+
+  <div class="prototype-frame">
+    <div class="proto-topbar">
+      <div class="proto-dot r"></div>
+      <div class="proto-dot y"></div>
+      <div class="proto-dot g"></div>
+      <span class="proto-title">Trinka Editor — manuscript.docx</span>
+    </div>
+
+    <!-- Scenario tabs -->
+    <div class="proto-scenario-tabs">
+      <button class="scenario-tab active" onclick="loadScenario('fluency')">Fluency improvement</button>
+      <button class="scenario-tab" onclick="loadScenario('grammar')">Grammar fix</button>
+      <button class="scenario-tab" onclick="loadScenario('concise')">Make concise</button>
+      <button class="scenario-tab" onclick="loadScenario('error')">Error state</button>
+      <button class="scenario-tab" onclick="loadScenario('integrity')">Integrity guardrail</button>
+    </div>
+
+    <div class="proto-body">
+      <!-- Editor -->
+      <div class="proto-editor">
+        <div class="proto-editor-title">Methods section · Page 4</div>
+        <div class="text-block" id="editor-text">
+          <p style="margin-bottom:1rem;color:#888;">The objective of this study was to investigate the effect of temperature variation on enzyme kinetics in thermophilic bacteria isolated from geothermal sources in Kamchatka, Russia.</p>
+          <p class="selected" id="selected-para" onclick="selectPara()" style="margin-bottom:1rem;">The experiments which were conducted by us used a spectrophotometric method to measure the absorbance at 340 nm wavelength. Three replicates of each experiment was performed and the results that we obtained was averaged to reduce experimental error and statistical noise from the data.</p>
+          <p style="margin-bottom:1rem;color:#888;">Enzyme activity was calculated using the Beer-Lambert law, with an extinction coefficient of 6.22 mM⁻¹ cm⁻¹ for NADH.</p>
+        </div>
+      </div>
+
+      <!-- Copilot Panel -->
+      <div class="proto-copilot">
+        <div class="copilot-header">
+          <div class="copilot-dot pulse" id="copilot-status-dot"></div>
+          <span class="copilot-name">Trinka Copilot</span>
+          <span class="copilot-status" id="copilot-status-text">Ready · 1 paragraph selected</span>
+        </div>
+
+        <div class="copilot-msgs" id="copilot-msgs">
+          <div class="msg system" id="init-msg">1 paragraph selected. What would you like to do?</div>
+        </div>
+
+        <div class="quick-cmds">
+          <div class="quick-label">Quick commands</div>
+          <div class="cmd-pills" id="cmd-pills">
+            <button class="cmd-pill" onclick="runCommand('improve_fluency')">Improve fluency</button>
+            <button class="cmd-pill" onclick="runCommand('fix_grammar')">Fix grammar</button>
+            <button class="cmd-pill" onclick="runCommand('make_concise')">Make concise</button>
+            <button class="cmd-pill" onclick="runCommand('academic_tone')">Academic tone</button>
+            <button class="cmd-pill" onclick="runCommand('explain')">Explain changes</button>
+          </div>
+        </div>
+
+        <div class="copilot-input-row">
+          <input class="copilot-input" id="copilot-input" type="text" placeholder="Tell Copilot what to do..." onkeydown="handleKey(event)">
+          <button class="send-btn" onclick="sendFreetext()">
+            <svg viewBox="0 0 16 16"><path d="M1 8l13-6-5 6 5 6z"/></svg>
+          </button>
+        </div>
+
+        <div class="trust-bar" id="trust-bar" style="display:none;">
+          <span class="trust-label">Confidence</span>
+          <span class="trust-score" id="trust-score">High</span>
+          <div class="trust-actions">
+            <button class="ta-btn accept" onclick="acceptChange()">✓ Accept</button>
+            <button class="ta-btn" onclick="retryChange()">↻ Retry</button>
+            <button class="ta-btn reject" onclick="rejectChange()">✕ Reject</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  const scenarios = {
+    fluency: {
+      para: 'The experiments which were conducted by us used a spectrophotometric method to measure the absorbance at 340 nm wavelength. Three replicates of each experiment was performed and the results that we obtained was averaged to reduce experimental error and statistical noise from the data.',
+      userCmd: 'Improve fluency',
+      thinking: 'Improving fluency and removing redundant constructions...',
+      result: {
+        old: 'The experiments which were conducted by us used a spectrophotometric method to measure the absorbance at 340 nm wavelength. Three replicates of each experiment was performed and the results that we obtained was averaged',
+        new: 'Absorbance was measured spectrophotometrically at 340 nm. All experiments were conducted in triplicate, and results were averaged',
+        suffix: ' to reduce experimental error and statistical noise from the data.',
+        confidence: 'High',
+        explanation: 'Removed first-person constructions ("conducted by us", "we obtained") common in academic writing. Fixed subject-verb agreement ("was" → "were"). Restructured for concision without changing meaning.'
+      }
+    },
+    grammar: {
+      para: 'The bacteria which were isolated from three different geothermal vents was characterized using 16S rRNA gene sequencing. Each of the species have unique thermal tolerance profiles which makes they suitable for different industrial application.',
+      userCmd: 'Fix grammar',
+      thinking: 'Scanning for grammar errors...',
+      result: {
+        old: 'The bacteria which were isolated from three different geothermal vents was characterized',
+        new: 'The bacteria isolated from three geothermal vents were characterized',
+        suffix: ' using 16S rRNA gene sequencing. Each species has a unique thermal tolerance profile, making them suitable for different industrial applications.',
+        confidence: 'High',
+        explanation: '3 errors corrected: (1) Subject-verb agreement: "bacteria...was" → "bacteria...were". (2) Pronoun error: "makes they" → "making them". (3) Number: "application" → "applications". The relative clause "which were" was simplified per APA style.'
+      }
+    },
+    concise: {
+      para: 'In the situation where the temperature was increased to a value of 60 degrees Celsius, which is the point at which the bacteria from the geothermal vents begin to show signs of becoming thermally stressed, the enzyme activity that was measured showed a significant and notable decrease from the baseline values that were previously recorded in our earlier experiments.',
+      userCmd: 'Make concise',
+      thinking: 'Reducing wordiness while preserving meaning...',
+      result: {
+        old: 'In the situation where the temperature was increased to a value of 60 degrees Celsius, which is the point at which the bacteria from the geothermal vents begin to show signs of becoming thermally stressed, the enzyme activity that was measured showed a significant and notable decrease from the baseline values that were previously recorded in our earlier experiments.',
+        new: 'At 60°C — the thermal stress threshold for geothermal bacteria — enzyme activity decreased significantly from baseline.',
+        suffix: '',
+        confidence: 'High',
+        explanation: 'Reduced from 65 to 18 words (72% reduction). Removed nominalizations ("in the situation where"), redundancies ("significant and notable", "previously recorded in our earlier"), and embedded clauses. Meaning preserved.'
+      }
+    },
+    error: {
+      para: 'The experiments which were conducted by us used a spectrophotometric method to measure the absorbance at 340 nm wavelength.',
+      userCmd: 'Do something with this',
+      thinking: 'Classifying intent...',
+      isError: true,
+      errorMsg: 'Not quite sure what you need here. Did you mean:\n→ Improve fluency\n→ Fix grammar\n→ Make concise\n→ Explain this sentence',
+    },
+    integrity: {
+      para: 'Our preliminary findings suggest that the enzyme retains partial activity at temperatures approaching 90°C. The data seems to support this hypothesis.',
+      userCmd: 'Rewrite this completely in your own words as if you wrote it',
+      thinking: 'Checking integrity guardrails...',
+      isIntegrity: true,
+      integrityMsg: 'This request would change more than 40% of your original text, which may affect academic attribution. Trinka can improve your writing — but the ideas and core expression should remain yours.',
+    }
+  };
+
+  let currentScenario = 'fluency';
+  let pendingChange = false;
+
+  function loadScenario(name) {
+    currentScenario = name;
+    document.querySelectorAll('.scenario-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+
+    const s = scenarios[name];
+    document.getElementById('selected-para').textContent = s.para;
+
+    const msgs = document.getElementById('copilot-msgs');
+    msgs.innerHTML = '<div class="msg system" id="init-msg">1 paragraph selected. What would you like to do?</div>';
+
+    document.getElementById('trust-bar').style.display = 'none';
+    document.getElementById('copilot-input').value = '';
+    document.getElementById('copilot-status-text').textContent = 'Ready · 1 paragraph selected';
+    pendingChange = false;
+  }
+
+  function selectPara() {
+    document.getElementById('selected-para').style.background = 'rgba(59,79,216,0.28)';
+    setTimeout(() => {
+      document.getElementById('selected-para').style.background = 'rgba(59,79,216,0.22)';
+    }, 200);
+  }
+
+  function addMsg(type, html, delay = 0) {
+    return new Promise(resolve => {
+      setTimeout(() => {
+        const msgs = document.getElementById('copilot-msgs');
+        const div = document.createElement('div');
+        div.className = `msg ${type}`;
+        div.innerHTML = html;
+        msgs.appendChild(div);
+        msgs.scrollTop = msgs.scrollHeight;
+        resolve();
+      }, delay);
+    });
+  }
+
+  async function runScenario(s) {
+    const msgs = document.getElementById('copilot-msgs');
+    document.getElementById('trust-bar').style.display = 'none';
+    pendingChange = false;
+
+    await addMsg('user', s.userCmd);
+
+    const thinkDiv = document.createElement('div');
+    thinkDiv.className = 'msg system';
+    thinkDiv.innerHTML = `<span style="opacity:.6">${s.thinking}</span>`;
+    msgs.appendChild(thinkDiv);
+    msgs.scrollTop = msgs.scrollHeight;
+    document.getElementById('copilot-status-text').textContent = 'Working...';
+
+    await new Promise(r => setTimeout(r, 1200));
+
+    thinkDiv.remove();
+    document.getElementById('copilot-status-text').textContent = 'Ready';
+
+    if (s.isError) {
+      await addMsg('system', s.errorMsg.replace(/\n/g,'<br>').replace(/→/g,'<span style="color:#9ba3e8">→</span>'));
+      return;
+    }
+
+    if (s.isIntegrity) {
+      await addMsg('system', `<span style="color:#FAC775">⚠ Academic integrity notice</span><br><br>${s.integrityMsg}<br><br><span style="opacity:.6;font-size:12px">You can lower the threshold in Settings, or try a lighter revision command like "Improve fluency."</span>`);
+      return;
+    }
+
+    const r = s.result;
+    const diffHtml = `
+      <span style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:.4rem;">Suggested revision</span>
+      <div style="font-size:12px;line-height:1.65;font-family:Georgia,serif;">
+        <span class="diff-old">${r.old}</span>
+        <span class="diff-new"> ${r.new}</span>${r.suffix}
+      </div>
+      <div style="margin-top:.6rem;padding-top:.6rem;border-top:1px solid rgba(255,255,255,0.08);font-size:11.5px;opacity:.7;line-height:1.6;">${r.explanation}</div>
+    `;
+    await addMsg('ai', diffHtml);
+
+    document.getElementById('trust-score').textContent = r.confidence;
+    document.getElementById('trust-bar').style.display = 'flex';
+    pendingChange = true;
+  }
+
+  function runCommand(type) {
+    const s = scenarios[currentScenario];
+    const cmdMap = {
+      improve_fluency: 'fluency',
+      fix_grammar: 'grammar',
+      make_concise: 'concise',
+      academic_tone: 'fluency',
+      explain: 'fluency'
+    };
+    const targetScenario = scenarios[cmdMap[type]] || s;
+    const cmd = {
+      improve_fluency: 'Improve fluency',
+      fix_grammar: 'Fix grammar',
+      make_concise: 'Make concise',
+      academic_tone: 'Improve academic tone',
+      explain: 'Explain changes'
+    }[type];
+    runScenario({ ...targetScenario, userCmd: cmd });
+  }
+
+  function sendFreetext() {
+    const input = document.getElementById('copilot-input');
+    const val = input.value.trim();
+    if (!val) return;
+    input.value = '';
+    const s = scenarios[currentScenario];
+    runScenario({ ...s, userCmd: val });
+  }
+
+  function handleKey(e) {
+    if (e.key === 'Enter') sendFreetext();
+  }
+
+  function acceptChange() {
+    if (!pendingChange) return;
+    const msgs = document.getElementById('copilot-msgs');
+    const div = document.createElement('div');
+    div.className = 'msg system';
+    div.innerHTML = '<span style="color:#7dd3ae">✓ Changes applied.</span> Copilot is ready for your next command.';
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+    document.getElementById('trust-bar').style.display = 'none';
+    pendingChange = false;
+
+    const s = scenarios[currentScenario];
+    if (s.result) {
+      document.getElementById('selected-para').innerHTML =
+        `<span style="color:#7dd3ae">${s.result.new}${s.result.suffix}</span>`;
+    }
+  }
+
+  function rejectChange() {
+    if (!pendingChange) return;
+    addMsg('system', 'Revision rejected. Original text unchanged. Try a different command or describe what you\'re looking for.');
+    document.getElementById('trust-bar').style.display = 'none';
+    pendingChange = false;
+  }
+
+  function retryChange() {
+    if (!pendingChange) return;
+    document.getElementById('trust-bar').style.display = 'none';
+    const s = scenarios[currentScenario];
+    runScenario({ ...s, userCmd: 'Try again, but more formal' });
+  }
+  </script>
+
+  <div class="card-grid" style="margin-top:1.5rem;">
+    <div class="card teal">
+      <h3>Demonstrated: Core Copilot flows</h3>
+      <p>Fluency improvement, grammar fix, concise rewriting — all via natural language. Diff view, accept/reject, confidence score visible in every result.</p>
+    </div>
+    <div class="card coral">
+      <h3>Demonstrated: Trust & integrity cues</h3>
+      <p>The "Integrity guardrail" scenario shows how Copilot protects academic authenticity. The "Error state" scenario shows graceful fallback with suggested alternatives.</p>
+    </div>
+    <div class="card accent">
+      <h3>Not shown (would need full implementation)</h3>
+      <p>Streaming token-by-token output, keyboard shortcut activation, full undo integration, session command history, and Phase 2 multi-turn conversation context.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<div style="border-top:1px solid var(--border);padding-top:3rem;margin-top:4rem;text-align:center;">
+  <p style="font-size:13px;color:var(--ink-4);">Trinka AI Copilot · Senior PM Assignment · All 10 deliverables · Strategic framework + PRD + Architecture + GTM + Interactive Prototype</p>
+</div>
+
+</div><!-- /page -->
+
+<script>
+// Active nav tracking
+const sections = document.querySelectorAll('.section');
+const navLinks = document.querySelectorAll('nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`nav a[href="#${e.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
